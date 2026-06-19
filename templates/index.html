@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Home Price Predictor</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🏡 Dream Home Price Predictor</h1>
+
+        <p class="subtitle">
+            AI-Powered Property Valuation System
+        </p>
+
+        <p class="subtitle">
+            Get an AI-powered estimate of your property value instantly
+        </p>
+
+        <form action="/predict" method="post">
+
+            <label>📐 Area (Square Feet)</label>
+            <input
+                type="number"
+                name="area"
+                step="0.01"
+                placeholder="Example: 1800"
+                required>
+
+            <label>🛏 Bedrooms</label>
+            <input
+                type="number"
+                name="bedrooms"
+                placeholder="Example: 3"
+                required>
+
+            <label>🚿 Bathrooms</label>
+            <input
+                type="number"
+                name="bathrooms"
+                placeholder="Example: 2"
+                required>
+
+            <label>🏢 Floors</label>
+            <input
+                type="number"
+                name="floors"
+                placeholder="Example: 2"
+                required>
+
+            <label>📅 Year Built</label>
+            <input
+                type="number"
+                name="yearbuilt"
+                min="1900"
+                max="2026"
+                placeholder="Example: 2018"
+                required>
+
+            <label>📍 Location</label>
+            <select name="location">
+                <option value="Urban">Urban</option>
+                <option value="Suburban">Suburban</option>
+                <option value="Rural">Rural</option>
+            </select>
+
+            <label>⭐ Property Condition</label>
+            <select name="condition">
+                <option value="Good">Good</option>
+                <option value="Fair">Fair</option>
+                <option value="Poor">Poor</option>
+            </select>
+
+            <label>🚗 Garage Available</label>
+            <select name="garage">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <button type="submit">
+                🔍 Predict House Price
+            </button>
+
+        </form>
+
+        {% if prediction_text %}
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+        {% endif %}
+
+        <div class="footer">
+            Powered by Machine Learning • Flask • Random Forest
+        </div>
+
+    </div>
+
+</body>
+
+</html>
